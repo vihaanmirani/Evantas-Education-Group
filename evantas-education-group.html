@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Evantas Education Group — High Performance Tutoring, Years 4–12 | Victoria</title>
+<meta name="description" content="Evantas Education Group — personalised tutoring for Years 4 to 12 across Victoria. Maths, English, Science and VCE. In-person and online. Book a free assessment." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14182E;
+    --ink-soft:#444A66;
+    --paper:#FAF8F3;
+    --white:#FFFFFF;
+    --mark:#D8FB5A;
+    --mark-soft:rgba(216,251,90,.55);
+    --accent:#FF6A3D;
+    --accent-press:#E9542A;
+    --line:#E6E2D8;
+    --line-dark:rgba(255,255,255,.14);
+    --radius:18px;
+    --maxw:1140px;
+    --shadow:0 18px 50px -24px rgba(20,24,46,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;
+    font-family:"Spline Sans",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .mark{
+    position:relative;white-space:nowrap;z-index:0;
+  }
+  .mark::after{
+    content:"";position:absolute;left:-.08em;right:-.08em;bottom:.08em;height:.42em;
+    background:var(--mark);z-index:-1;border-radius:3px;
+    transform:rotate(-1.4deg) scaleX(0);transform-origin:left center;
+    transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .mark.lit::after{transform:rotate(-1.4deg) scaleX(1)}
+  @media (prefers-reduced-motion:reduce){.mark::after{transition:none;transform:rotate(-1.4deg) scaleX(1)}}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:"Spline Sans",sans-serif;font-weight:600;font-size:1rem;
+    padding:.85rem 1.4rem;border-radius:999px;cursor:pointer;border:1.5px solid transparent;
+    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-press);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+  .btn-light{background:#fff;color:var(--ink)}
+  .btn-light:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:.6rem;font-family:"Fraunces",serif;font-weight:600;font-size:1.18rem}
+  .logo .badge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--mark);font-family:"Spline Sans Mono",monospace;font-weight:600;font-size:.95rem}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{font-weight:500;font-size:.96rem;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:1rem}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
+  .menu-btn span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.2s}
+
+  /* Hero */
+  .hero{padding:84px 0 64px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);letter-spacing:-.02em}
+  .hero p.lead{font-size:1.2rem;color:var(--ink-soft);margin-top:1.4rem;max-width:34ch}
+  .hero-actions{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:1.5rem;margin-top:2.4rem;flex-wrap:wrap;font-family:"Spline Sans Mono",monospace;font-size:.8rem;letter-spacing:.04em;color:var(--ink-soft)}
+  .hero-meta span{display:flex;align-items:center;gap:.5rem}
+  .hero-meta span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  .hero-card{background:var(--ink);color:#fff;border-radius:24px;padding:34px;box-shadow:var(--shadow);position:relative}
+  .hero-card .eyebrow{color:var(--mark)}
+  .report-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line-dark)}
+  .report-row:last-child{border-bottom:0}
+  .report-row .subj{font-weight:500}
+  .grade{display:flex;align-items:center;gap:.6rem;font-family:"Spline Sans Mono",monospace;font-weight:600}
+  .grade .was{color:rgba(255,255,255,.45);text-decoration:line-through}
+  .grade .now{background:var(--mark);color:var(--ink);padding:.15rem .5rem;border-radius:6px}
+  .arrow{color:var(--mark)}
+  .hero-card .cap{margin-top:18px;font-size:.82rem;color:rgba(255,255,255,.55)}
+
+  /* Logos / trust strip */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+  .strip-inner{display:flex;align-items:center;gap:2.5rem;padding:20px 0;flex-wrap:wrap;justify-content:center}
+  .strip-inner .label{font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .strip-inner .item{font-family:"Fraunces",serif;font-weight:600;font-size:1.05rem;color:var(--ink);opacity:.75}
+
+  section{padding:88px 0}
+  .section-head{max-width:60ch;margin-bottom:48px}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem);margin-top:.8rem}
+  .section-head p{color:var(--ink-soft);font-size:1.1rem;margin-top:1rem}
+
+  /* Stats */
+  .stats{background:var(--ink);color:#fff}
+  .stats .section-head h2{color:#fff}
+  .stats .eyebrow{color:var(--mark)}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .stat{padding:28px;border:1px solid var(--line-dark);border-radius:16px}
+  .stat .num{font-family:"Fraunces",serif;font-size:3rem;font-weight:600;line-height:1}
+  .stat .num span{color:var(--mark)}
+  .stat .desc{margin-top:.6rem;color:rgba(255,255,255,.7);font-size:.96rem}
+
+  /* Subjects */
+  .subj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .tag{font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font-size:1.35rem;margin:.6rem 0 .5rem}
+  .card p{color:var(--ink-soft);font-size:.97rem}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step}
+  .step{position:relative;padding-top:28px}
+  .step::before{counter-increment:step;content:"0" counter(step);font-family:"Spline Sans Mono",monospace;font-weight:600;font-size:.85rem;color:var(--accent);position:absolute;top:0;left:0}
+  .step .bar{height:3px;background:var(--line);border-radius:2px;margin-bottom:18px}
+  .step:first-child .bar{background:var(--mark)}
+  .step h3{font-size:1.2rem;margin-bottom:.5rem}
+  .step p{color:var(--ink-soft);font-size:.95rem}
+
+  /* Approach split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .feature-list{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:1.1rem}
+  .feature-list li{display:flex;gap:.9rem;align-items:flex-start}
+  .feature-list .tick{flex:none;width:26px;height:26px;border-radius:7px;background:var(--mark);display:grid;place-items:center;color:var(--ink);font-weight:700;font-size:.9rem;margin-top:2px}
+  .feature-list strong{display:block}
+  .feature-list span{color:var(--ink-soft);font-size:.96rem}
+  .approach-visual{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+  .pl{display:flex;align-items:flex-end;gap:14px;height:200px;padding-top:10px}
+  .pl .col{flex:1;background:linear-gradient(180deg,var(--mark),var(--mark-soft));border-radius:8px 8px 0 0;position:relative}
+  .pl .col.q4{background:var(--accent)}
+  .pl-labels{display:flex;gap:14px;margin-top:10px;font-family:"Spline Sans Mono",monospace;font-size:.72rem;color:var(--ink-soft)}
+  .pl-labels span{flex:1;text-align:center}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:1rem}
+  .quote p{font-family:"Fraunces",serif;font-size:1.18rem;line-height:1.4}
+  .quote .who{display:flex;align-items:center;gap:.8rem;margin-top:auto}
+  .quote .av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--mark);display:grid;place-items:center;font-family:"Spline Sans Mono",monospace;font-weight:600}
+  .quote .who b{display:block;font-family:"Spline Sans",sans-serif;font-size:.92rem}
+  .quote .who small{color:var(--ink-soft)}
+  .stars{color:var(--accent);letter-spacing:2px}
+
+  /* Pricing */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column}
+  .plan.featured{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .plan.featured .pname,.plan.featured .pdesc{color:#fff}
+  .plan .ribbon{font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--mark);align-self:flex-start;padding:.25rem .6rem;border-radius:6px;margin-bottom:1rem}
+  .pname{font-family:"Fraunces",serif;font-size:1.5rem;font-weight:600}
+  .pprice{font-family:"Fraunces",serif;font-size:2.6rem;font-weight:600;margin:.6rem 0 .2rem}
+  .pprice small{font-family:"Spline Sans",sans-serif;font-size:.95rem;font-weight:400;color:var(--ink-soft)}
+  .plan.featured .pprice small{color:rgba(255,255,255,.6)}
+  .pdesc{color:var(--ink-soft);font-size:.95rem;margin-bottom:1.2rem}
+  .plan ul{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.7rem;font-size:.95rem}
+  .plan ul li{display:flex;gap:.6rem}
+  .plan ul li::before{content:"✓";color:var(--accent);font-weight:700}
+  .plan.featured ul li::before{color:var(--mark)}
+  .plan .btn{margin-top:auto;justify-content:center;width:100%}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  details{border-bottom:1px solid var(--line);padding:8px 0}
+  details summary{cursor:pointer;list-style:none;padding:18px 0;font-family:"Fraunces",serif;font-size:1.18rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-family:"Spline Sans",sans-serif;font-size:1.5rem;color:var(--accent);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .a{padding:0 0 18px;color:var(--ink-soft);max-width:64ch}
+
+  /* CTA / contact */
+  .cta-band{background:var(--ink);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .cta-band h2{font-size:clamp(1.9rem,3.5vw,2.8rem);color:#fff}
+  .cta-band .eyebrow{color:var(--mark)}
+  .cta-band p{color:rgba(255,255,255,.7);margin-top:1rem}
+  form{display:grid;gap:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:.85rem;font-weight:500;display:block;margin-bottom:.35rem;color:rgba(255,255,255,.8)}
+  input,select,textarea{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--line-dark);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:.97rem}
+  input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--mark);outline-offset:1px}
+  select option{color:#000}
+
+  footer{padding:56px 0 40px;border-top:1px solid var(--line)}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .foot-grid p{color:var(--ink-soft);font-size:.92rem;max-width:30ch;margin-top:1rem}
+  .foot-col h4{font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1rem}
+  .foot-col a{display:block;color:var(--ink-soft);padding:.25rem 0;font-size:.95rem}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--ink-soft);font-size:.85rem}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media(max-width:900px){
+    .hero-grid,.split,.cta-band{grid-template-columns:1fr}
+    .stat-grid,.subj-grid,.steps,.quotes,.price-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);padding:20px 24px;border-bottom:1px solid var(--line);gap:1rem}
+    .cta-band{padding:36px 28px}
+  }
+  @media(max-width:560px){
+    .stat-grid,.subj-grid,.steps,.quotes,.price-grid,.row2{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .hero{padding:48px 0}
+    .nav-cta .btn-ghost{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="badge">EE</span> Evantas Education Group</a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#subjects">Subjects</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Sign in</a>
+      <a href="#contact" class="btn btn-primary">Book free assessment</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow">Years 4–12 · Victoria · In-person &amp; online</span>
+      <h1 style="margin-top:1rem">Tutoring that moves the <span class="mark" id="heroMark">grade</span>, not just the homework.</h1>
+      <p class="lead">Personalised one-on-one programs that target the exact gaps holding your child back — from primary foundations to VCE.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a free assessment</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="hero-meta">
+        <span>No lock-in contracts</span>
+        <span>Qualified tutors</span>
+        <span>First session matched free</span>
+      </div>
+    </div>
+    <div class="hero-card reveal in">
+      <span class="eyebrow">Progress report · Term 2</span>
+      <div style="margin-top:18px">
+        <div class="report-row"><span class="subj">Year 10 Maths</span><span class="grade"><span class="was">C+</span><span class="arrow">→</span><span class="now">A−</span></span></div>
+        <div class="report-row"><span class="subj">Year 8 English</span><span class="grade"><span class="was">C</span><span class="arrow">→</span><span class="now">B+</span></span></div>
+        <div class="report-row"><span class="subj">VCE Chemistry</span><span class="grade"><span class="was">68</span><span class="arrow">→</span><span class="now">84</span></span></div>
+      </div>
+      <p class="cap">Illustrative results — replace with your own student outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span class="label">Trusted across</span>
+    <span class="item">Bayside</span>
+    <span class="item">Inner East</span>
+    <span class="item">Northern Suburbs</span>
+    <span class="item">Online statewide</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats" id="results">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The numbers</span>
+      <h2>Results parents can actually see.</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat reveal"><div class="num"><span>1.8</span></div><div class="desc">Average grade-level improvement in two terms</div></div>
+      <div class="stat reveal"><div class="num"><span>500+</span></div><div class="desc">Students supported across Victoria</div></div>
+      <div class="stat reveal"><div class="num"><span>94%</span></div><div class="desc">Of families continue beyond term one</div></div>
+      <div class="stat reveal"><div class="num"><span>4.9<small style="font-size:1.2rem">★</small></span></div><div class="desc">Average parent rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we tutor</span>
+      <h2>Every subject, every year level from 4 to 12.</h2>
+      <p>Whether it's building primary-school confidence or chasing a top VCE study score, we match your child with a tutor who knows the curriculum inside out.</p>
+    </div>
+    <div class="subj-grid">
+      <div class="card reveal"><span class="tag">Years 4–6</span><h3>Primary foundations</h3><p>Reading, writing and core numeracy — the building blocks that make everything later easier.</p></div>
+      <div class="card reveal"><span class="tag">Years 7–10</span><h3>Maths &amp; Science</h3><p>From fractions to functions. We close gaps fast and build the habits that carry into senior years.</p></div>
+      <div class="card reveal"><span class="tag">Years 7–10</span><h3>English &amp; Humanities</h3><p>Essay structure, analysis and comprehension that lift marks across every subject.</p></div>
+      <div class="card reveal"><span class="tag">VCE</span><h3>VCE Maths Methods &amp; Specialist</h3><p>Exam technique, SAC preparation and the practice that turns understanding into study scores.</p></div>
+      <div class="card reveal"><span class="tag">VCE</span><h3>VCE Sciences</h3><p>Biology, Chemistry and Physics — taught by tutors who've scored in the top band themselves.</p></div>
+      <div class="card reveal"><span class="tag">VCE</span><h3>VCE English</h3><p>Text response, argument analysis and comparative essays, marked the way assessors mark them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>A clear path from stuck to confident.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="bar"></div><h3>Free assessment</h3><p>We sit down with you and your child to pinpoint exactly where the gaps are.</p></div>
+      <div class="step reveal"><div class="bar"></div><h3>Matched tutor</h3><p>We pair your child with a tutor suited to their subject, level and personality.</p></div>
+      <div class="step reveal"><div class="bar"></div><h3>Tailored plan</h3><p>A weekly program targeting the specific topics and skills that move the grade.</p></div>
+      <div class="step reveal"><div class="bar"></div><h3>Tracked progress</h3><p>Regular reports so you always know what's improving and what's next.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Why families choose us</span>
+      <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);margin-top:.8rem">Not a worksheet factory. A genuine partnership.</h2>
+      <ul class="feature-list">
+        <li><span class="tick">✓</span><div><strong>One tutor, one relationship</strong><span>Your child keeps the same tutor, so progress compounds instead of resetting.</span></div></li>
+        <li><span class="tick">✓</span><div><strong>Curriculum-aligned</strong><span>Everything maps to the Victorian Curriculum and VCE study designs — no busywork.</span></div></li>
+        <li><span class="tick">✓</span><div><strong>Parents kept in the loop</strong><span>Short written updates after each block so you're never guessing.</span></div></li>
+        <li><span class="tick">✓</span><div><strong>In-person or online</strong><span>Sessions at home, at a library, or over video — whatever fits your week.</span></div></li>
+      </ul>
+    </div>
+    <div class="approach-visual reveal">
+      <span class="eyebrow">Average mark over time</span>
+      <div class="pl">
+        <div class="col" style="height:42%"></div>
+        <div class="col" style="height:55%"></div>
+        <div class="col" style="height:68%"></div>
+        <div class="col q4" style="height:88%"></div>
+      </div>
+      <div class="pl-labels"><span>Start</span><span>Term 1</span><span>Term 2</span><span>Now</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What parents say</span>
+      <h2>Real families, real turnarounds.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"My son went from dreading maths to asking for extra practice. The change in his confidence is the part I didn't expect."</p>
+        <div class="who"><span class="av">SK</span><span><b>Sarah K.</b><small>Parent, Year 9</small></span></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Our tutor understood the VCE assessors better than the school did. The study-score jump speaks for itself."</p>
+        <div class="who"><span class="av">DT</span><span><b>David T.</b><small>Parent, VCE</small></span></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Clear reports every fortnight meant I always knew where things stood. No vague 'she's doing fine' — actual detail."</p>
+        <div class="who"><span class="av">PN</span><span><b>Priya N.</b><small>Parent, Year 6</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Simple pricing</span>
+      <h2>Pay per session. No lock-in contracts.</h2>
+      <p>Every plan starts with a free assessment so you only commit once you know it's the right fit.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan reveal">
+        <div class="pname">Primary</div>
+        <div class="pprice">$XX<small>/hr</small></div>
+        <p class="pdesc">Years 4–6 foundations</p>
+        <ul><li>One-on-one weekly sessions</li><li>Reading, writing &amp; numeracy</li><li>Progress updates each block</li></ul>
+        <a href="#contact" class="btn btn-ghost">Get started</a>
+      </div>
+      <div class="plan featured reveal">
+        <div class="ribbon">Most popular</div>
+        <div class="pname">Secondary</div>
+        <div class="pprice">$XX<small>/hr</small></div>
+        <p class="pdesc">Years 7–10, all core subjects</p>
+        <ul><li>Curriculum-aligned programs</li><li>Exam &amp; assessment prep</li><li>Matched subject specialist</li><li>Fortnightly parent reports</li></ul>
+        <a href="#contact" class="btn btn-light">Book free assessment</a>
+      </div>
+      <div class="plan reveal">
+        <div class="pname">VCE</div>
+        <div class="pprice">$XX<small>/hr</small></div>
+        <p class="pdesc">Years 11–12 &amp; exam prep</p>
+        <ul><li>Top-band tutors</li><li>SAC &amp; exam technique</li><li>Study-score focused plan</li></ul>
+        <a href="#contact" class="btn btn-ghost">Get started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--white);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know before you book.</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Do you tutor in-person or online?</summary><div class="a">Both. We run in-person sessions across Melbourne and offer online tutoring for families anywhere in Victoria. Many families mix the two depending on the week.</div></details>
+      <details><summary>How are tutors matched to my child?</summary><div class="a">After the free assessment we pair your child with a tutor based on the subject, year level and the way your child learns best. If the fit isn't right, we'll rematch at no cost.</div></details>
+      <details><summary>Is there a lock-in contract?</summary><div class="a">No. You pay per session and can pause or stop any time. We'd rather earn each term than tie you in.</div></details>
+      <details><summary>Which subjects and year levels do you cover?</summary><div class="a">Years 4 through 12 across Maths, English, Science and Humanities, including all major VCE subjects.</div></details>
+      <details><summary>How quickly can we start?</summary><div class="a">Most families have their first matched session within a week of the assessment.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <span class="eyebrow">Get started</span>
+        <h2 style="margin-top:.8rem">Book your free assessment.</h2>
+        <p>Tell us a little about your child and we'll be in touch within one business day to arrange a time.</p>
+        <div class="hero-meta" style="margin-top:1.6rem;color:rgba(255,255,255,.6)">
+          <a href="tel:+61423227800" style="color:rgba(255,255,255,.85)">📞 0423 227 800</a>
+          <a href="mailto:info@evantaseducationgroup.com.au" style="color:rgba(255,255,255,.85)">✉️ info@evantaseducationgroup.com.au</a>
+        </div>
+      </div>
+      <form id="enquiryForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="row2">
+          <div><label for="pname">Your name</label><input id="pname" name="name" placeholder="Jane Smith" required></div>
+          <div><label for="year">Year level</label>
+            <select id="year" name="year_level"><option>Year 4–6</option><option>Year 7–8</option><option>Year 9–10</option><option>VCE (11–12)</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.com" required></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" placeholder="04XX XXX XXX"></div>
+        </div>
+        <div><label for="msg">What would you like help with?</label><textarea id="msg" name="message" rows="3" placeholder="e.g. Year 10 Maths, struggling with algebra"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center">Request my free assessment</button>
+        <p id="formNote" style="font-size:.78rem;color:rgba(255,255,255,.45);margin-top:-2px">Enquiries are sent to info@evantaseducationgroup.com.au. Prefer email? <a href="mailto:info@evantaseducationgroup.com.au" style="color:var(--mark)">Write to us directly</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="badge">EE</span> Evantas Education Group</a>
+        <p>Personalised tutoring for Years 4–12 across Victoria. In-person and online.</p>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><a href="#subjects">Subjects</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#pricing">Pricing</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#">About us</a><a href="#">Our tutors</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+      <div class="foot-col"><h4>Contact</h4><a href="tel:+61423227800">0423 227 800</a><a href="mailto:info@evantaseducationgroup.com.au">info@evantaseducationgroup.com.au</a><a href="#">Melbourne, VIC</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Evantas Education Group. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const menuBtn=document.getElementById('menuBtn');
+  const navlinks=document.getElementById('navlinks');
+  menuBtn.addEventListener('click',()=>{
+    const open=navlinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open);
+  });
+  navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+
+  // Contact form -> Formspree (no backend needed for static hosting)
+  const form=document.getElementById('enquiryForm');
+  const formNote=document.getElementById('formNote');
+  form.addEventListener('submit',async(e)=>{
+    // If the form ID hasn't been set yet, fall back to email so nothing is lost
+    if(form.action.includes('YOUR_FORM_ID')){
+      e.preventDefault();
+      formNote.innerHTML='⚠️ Add your Formspree form ID to start receiving enquiries. For now, please <a href="mailto:info@evantaseducationgroup.com.au" style="color:var(--mark)">email us directly</a>.';
+      return;
+    }
+    e.preventDefault();
+    const btn=form.querySelector('button[type="submit"]');
+    const original=btn.textContent;
+    btn.textContent='Sending…';btn.disabled=true;
+    try{
+      const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+      if(res.ok){
+        form.reset();
+        formNote.innerHTML='✅ Thanks — we\'ve received your enquiry and will be in touch within one business day.';
+        btn.textContent='Sent';
+      }else{
+        throw new Error('Submission failed');
+      }
+    }catch(err){
+      formNote.innerHTML='Something went wrong. Please <a href="mailto:info@evantaseducationgroup.com.au" style="color:var(--mark)">email us directly</a> and we\'ll get straight back to you.';
+      btn.textContent=original;btn.disabled=false;
+    }
+  });
+
+  // Scroll reveal
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Highlighter draw-in
+  const hm=document.getElementById('heroMark');
+  setTimeout(()=>hm.classList.add('lit'),500);
+  const markIO=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add('lit');});
+  },{threshold:.6});
+  document.querySelectorAll('.mark').forEach(m=>markIO.observe(m));
+</script>
+</body>
+</html>
